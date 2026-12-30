@@ -1,0 +1,11 @@
+# Store text files with LF line endings, whatever computer they were written on.
+# Your editor on Windows may still show CRLF; the repository, and every Linux server
+# and Docker image built from it (lesson 2), gets LF. A shell script with CRLF fails on
+# Linux with "bad interpreter" or "not found", one of the first deploy bugs people hit.
+* text=auto eol=lf
+
+# Never touched
+*.ico binary
+*.png binary
+*.jpg binary
+*.woff2 binary

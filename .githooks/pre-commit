@@ -1,0 +1,4 @@
+#!/bin/sh
+# Runs before every commit, once you have run:  git config core.hooksPath .githooks
+# Stops the commit if a staged file looks like a secret. See scripts/check-secrets.mjs.
+exec node scripts/check-secrets.mjs --staged

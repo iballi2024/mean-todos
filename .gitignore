@@ -1,0 +1,24 @@
+# Installed packages
+node_modules/
+
+# Builds, caches, test output
+client/dist/
+.angular/
+coverage/
+
+# Secrets: never commit these.
+# Every .env file, in any folder, except the documented examples.
+.env
+.env.*
+!.env.example
+!.env.*.example
+# Keys and certificates
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Logs and clutter from editors and operating systems
+*.log
+.DS_Store
+Thumbs.db

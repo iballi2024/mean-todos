@@ -1,0 +1,87 @@
+/* Global styles: shared by every page of the todo app */
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.5;
+  color: #222;
+  margin: 0;
+}
+
+h1 {
+  color: #c3002f;
+}
+
+label {
+  display: block;
+  margin-top: 0.8rem;
+  font-weight: 600;
+}
+
+input:not([type="checkbox"]) {
+  font: inherit;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.4rem 0.5rem;
+  border: 1px solid #bbb;
+  border-radius: 6px;
+}
+
+input.ng-invalid.ng-touched {
+  border-color: #c3002f;
+}
+
+small {
+  display: block;
+  color: #666;
+  font-size: 0.8rem;
+}
+
+button {
+  font: inherit;
+  padding: 0.35rem 0.8rem;
+  border: 1px solid #bbb;
+  border-radius: 6px;
+  background: #fff;
+  cursor: pointer;
+}
+
+button.primary {
+  border-color: #c3002f;
+  background: #c3002f;
+  color: #fff;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.card {
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 1rem 1.25rem;
+}
+
+.card button.primary {
+  margin-top: 1rem;
+}
+
+.banner {
+  background: #fff6f7;
+  border: 1px solid #c3002f;
+  color: #c3002f;
+  padding: 0.5rem 0.75rem;
+  border-radius: 6px;
+}
+
+.notice {
+  background: #fff8e1;
+  border: 1px solid #ef6c00;
+  padding: 0.5rem 0.75rem;
+  border-radius: 6px;
+}
+
+code {
+  background: #f1f1f1;
+  padding: 0.1rem 0.3rem;
+  border-radius: 4px;
+}

@@ -1,0 +1,30 @@
+{
+  "name": "mean-todos",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A secure multi-user todo app: MongoDB, Express, Angular and Node on one origin",
+  "workspaces": [
+    "server",
+    "client"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev:api": "node --watch server/server.js",
+    "dev:client": "npm start -w client",
+    "build": "npm run build -w client",
+    "start": "node server/server.js",
+    "start:local": "node --env-file=.env.production server/server.js",
+    "test": "npm run test:scripts && npm run test:server && npm run test:client",
+    "test:scripts": "node --test scripts/test/",
+    "test:server": "node --test --test-concurrency=1 server/test/",
+    "test:client": "npm test -w client",
+    "make-admin": "node server/scripts/make-admin.js",
+    "db:indexes": "node server/scripts/create-indexes.js",
+    "db:indexes:local": "node --env-file=.env.production server/scripts/create-indexes.js",
+    "smoke": "node scripts/smoke.mjs",
+    "secrets:staged": "node scripts/check-secrets.mjs --staged",
+    "secrets:history": "node scripts/check-secrets.mjs --history"
+  }
+}
