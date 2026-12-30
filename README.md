@@ -73,3 +73,11 @@ Production refuses to start with settings that are missing or unsafe, and says w
 ## About "install scripts" warnings
 
 `npm install` lists four packages (`@parcel/watcher`, `esbuild`, `lmdb`, `msgpackr-extract`) whose install scripts npm 11 hasn't run. They only build optional faster versions of themselves. The app was built and tested with them blocked, so there's no need to approve them.
+
+## Working on it
+
+After cloning, turn on the secret check that runs before every commit:
+
+    git config core.hooksPath .githooks
+
+`main` is protected: changes go through a pull request.
