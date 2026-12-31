@@ -24,6 +24,8 @@
     "db:indexes": "node server/scripts/create-indexes.js",
     "db:indexes:local": "node --env-file=.env.production server/scripts/create-indexes.js",
     "smoke": "node scripts/smoke.mjs",
+    "image:build": "docker build -t mean-todos .",
+    "image:check": "node scripts/check-image.mjs mean-todos",
     "secrets:staged": "node scripts/check-secrets.mjs --staged",
     "secrets:history": "node scripts/check-secrets.mjs --history"
   }
