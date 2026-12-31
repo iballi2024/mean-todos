@@ -5,7 +5,10 @@ A secure multi-user todo app: **M**ongoDB, **E**xpress, **A**ngular and **N**ode
 ```
 ├── package.json             npm workspaces: ONE install, ONE lock file, all the scripts
 ├── .env.production.example  production settings, to copy (the copy is never committed)
-├── scripts/smoke.mjs        checks a running copy from the outside
+├── Dockerfile               the production image (two stages, non-root, health check)
+├── .dockerignore            what the image build may see: an allowlist
+├── .devcontainer/           a Linux machine with Node and Docker, for GitHub Codespaces
+├── scripts/                 smoke.mjs, check-secrets.mjs, check-image.mjs (+ their tests)
 ├── server/                  Express + Mongoose API
 │   ├── app.js  config.js  client.js  server.js  db.js
 │   ├── controllers/ middleware/ models/ routes/ schemas/
@@ -39,6 +42,20 @@ npm run start:local                               http://localhost:8080
 npm run smoke -- http://localhost:8080            in a second terminal
 ```
 
+### In Docker
+
+```
+docker network create todos
+docker run -d --name mongo --network todos mongo:8
+npm run image:build
+npm run image:check
+docker run --rm --network todos --env-file .env.docker mean-todos node server/scripts/create-indexes.js
+docker run -d --name todos --network todos --env-file .env.docker -p 127.0.0.1:8080:8080 mean-todos
+npm run smoke -- http://localhost:8080
+```
+
+`.env.docker` holds the same settings as `.env.production.example`, with `MONGODB_URI=mongodb://mongo:27017`. Git ignores it.
+
 ## Scripts
 
 | Script | What |
@@ -54,6 +71,8 @@ npm run smoke -- http://localhost:8080            in a second terminal
 | `npm run db:indexes` | Build the database indexes (a deploy step in production) |
 | `npm run db:indexes:local` | The same, for `.env.production`'s database |
 | `npm run smoke -- <url>` | Check a running copy: headers, pages, login, CSRF, logout |
+| `npm run image:build` | Build the production image, `mean-todos` |
+| `npm run image:check` | Check the image: non-root, no secrets or tools, health check, size |
 | `npm run secrets:staged` | Look for secrets in what's staged (the pre-commit hook runs this) |
 | `npm run secrets:history` | Look for secrets in every commit ever made |
 
