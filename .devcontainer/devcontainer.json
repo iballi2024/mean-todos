@@ -1,0 +1,28 @@
+// The Linux machine for this project, in GitHub Codespaces (or VS Code "Dev Containers").
+// Lesson 2 of the deployment course explains it.
+{
+  "name": "MEAN Todos",
+  "image": "mcr.microsoft.com/devcontainers/base:bookworm",
+  "features": {
+    "ghcr.io/devcontainers/features/node:1": { "version": "lts" },
+    // Docker inside the machine: builds and runs this project's images
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {},
+    // So you can work in it from your own terminal:  gh codespace ssh
+    "ghcr.io/devcontainers/features/sshd:1": {}
+  },
+  "hostRequirements": { "cpus": 2, "memory": "8gb" },
+  // Once, when the machine is made: install exactly the locked packages,
+  // and turn on the secret check before every commit (lesson 1)
+  "postCreateCommand": "npm ci && git config core.hooksPath .githooks",
+  "forwardPorts": [5100, 4300, 8080],
+  "portsAttributes": {
+    "5100": { "label": "API (development)" },
+    "4300": { "label": "Angular dev server" },
+    "8080": { "label": "Production / container" }
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": ["ms-azuretools.vscode-docker"]
+    }
+  }
+}
